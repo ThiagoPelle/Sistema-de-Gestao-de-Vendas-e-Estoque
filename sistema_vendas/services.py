@@ -12,3 +12,4 @@ def atualizar_estoque(produto_id, quantidade):
 
     conn.commit()
     conn.close()
+
