@@ -1,0 +1,24 @@
+from database import conectar
+
+class Produto:
+    def criar(nome, preco, quantidade):
+        conn = conectar()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO produtos (nome, preco, quantidade)
+            VALUES (?, ?, ?)
+        """, (nome, preco, quantidade))
+
+        conn.commit()
+        conn.close()
+
+    def listar():
+        conn = conectar()
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT * FROM produtos")
+        produtos = cursor.fetchall()
+
+        conn.close()
+        return produtos
