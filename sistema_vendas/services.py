@@ -1,12 +1,12 @@
-from database import conectar
+from database.database import conectar
 
-def atualizar_estoque(produto_id, quantidade):
+def baixar_estoque(produto_id, quantidade):
     conn = conectar()
     cursor = conn.cursor()
 
     cursor.execute("""
         UPDATE produtos
-        SET quantidade = quantidade + ?
+        SET quantidade = quantidade - ?
         WHERE id = ?
     """, (quantidade, produto_id))
 
