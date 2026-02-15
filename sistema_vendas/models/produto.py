@@ -1,4 +1,4 @@
-from database.database import conectar
+import sqlite3
 
 class Produto:
 
