@@ -1,8 +1,7 @@
-from database import menu_principal
+from database import criar_tabelas
 from controle import menu_principal
- 
+
 def main():
-    print("Iniciando sistema...")
     criar_tabelas()
     menu_principal()
 
