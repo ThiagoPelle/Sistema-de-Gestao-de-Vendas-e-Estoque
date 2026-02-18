@@ -6,15 +6,15 @@ Este projeto foi desenvolvido com foco em boas práticas e estrutura profissiona
 
 ## Objetivo do Projeto
 
-Desenvolver um sistema funcional de controle de vendas para demonstrar:
+- Desenvolver um sistema funcional de controle de vendas para demonstrar:
 
-Organização de projeto em camadas
+- Organização de projeto em camadas
 
-Manipulação de banco de dados relacional
+- Manipulação de banco de dados relacional
 
-Implementação de regras de negócio
+- Implementação de regras de negócio
 
-Estrutura profissional de código em Python
+- Estrutura profissional de código em Python
 
 ## Funcionalidades
 
@@ -28,13 +28,13 @@ Estrutura profissional de código em Python
 
 ## Tecnologias Utilizadas
 
-Python 3
+- Python 3
 
-SQLite3
+- SQLite3
 
-Programação Orientada a Objetos
+- Programação Orientada a Objetos
 
-Estrutura modular com separação de responsabilidades
+- Estrutura modular com separação de responsabilidades
 
 ## Criação da tabela de produtos
 ````python
@@ -65,6 +65,9 @@ class Carrinho:
     def total(self):
         return sum(item["preco"] * item["quantidade"] for item in self.itens)
 ````
+**Execute o sistema:**
+- python main.py 
+
 
 👨‍💻 Autor: Thiago Pelle Costa
 
