@@ -16,7 +16,7 @@ Implementação de regras de negócio
 
 Estrutura profissional de código em Python
 
-### Funcionalidades
+## Funcionalidades
 
 ✔ Cadastro de produtos
 ✔ Listagem de produtos cadastrados
@@ -26,7 +26,7 @@ Estrutura profissional de código em Python
 ✔ Criação automática do banco de dados
 ✔ Estrutura modular organizada
 
-Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 Python 3
 
@@ -35,3 +35,37 @@ SQLite3
 Programação Orientada a Objetos
 
 Estrutura modular com separação de responsabilidades
+
+## Criação da tabela de produtos
+````python
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS produtos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL,
+        preco REAL NOT NULL,
+        quantidade INTEGER NOT NULL
+    )
+""")
+````
+
+## Estrutura do Carrinho de Compras
+````python
+class Carrinho:
+    def __init__(self):
+        self.itens = []
+
+    def adicionar(self, produto_id, nome, preco, quantidade):
+        self.itens.append({
+            "produto_id": produto_id,
+            "nome": nome,
+            "preco": preco,
+            "quantidade": quantidade
+        })
+
+    def total(self):
+        return sum(item["preco"] * item["quantidade"] for item in self.itens)
+````
+
+👨‍💻 Autor: Thiago Pelle Costa
+
+Projeto desenvolvido como parte da evolução prática em desenvolvimento backend com Python.
